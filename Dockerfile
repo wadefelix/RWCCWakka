@@ -1,7 +1,7 @@
-FROM php:7.4-apache
+FROM swr.cn-north-4.myhuaweicloud.com/ddn-k8s/docker.io/php:7.4.33-apache
 
-RUN sed -i "s#deb.debian.org#mirrors.tuna.tsinghua.edu.cn#" /etc/apt/sources.list && \
-    sed -i "s#security.debian.org#mirrors.tuna.tsinghua.edu.cn#" /etc/apt/sources.list
+RUN sed -i "s#deb.debian.org#mirrors.aliyun.com#" /etc/apt/sources.list && \
+    sed -i "s#security.debian.org#mirrors.aliyun.com#" /etc/apt/sources.list
 
 # Configure LDAP.
 RUN apt-get update \
