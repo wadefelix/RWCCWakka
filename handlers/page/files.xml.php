@@ -66,7 +66,8 @@ switch ($_REQUEST['action'])
     if ($this->HasAccess('read'))
       {
         $path = "{$upload_path}/{$_REQUEST['file']}";
-        $filename = basename($path);
+        //$filename = basename($path);
+        $filename = end(explode('/',$path));
        	if(filesize($path)<1024*1024){
         header('MIME-Version: 1.0');
 	$afn = preg_split("/\./",$filename);
