@@ -18,7 +18,11 @@ if ($phrase = $_REQUEST["phrase"])
         printf("<strong>"._MI_SEARCHRESULT/*Search results for */."</strong><br /><br />\n",$phrase);
         foreach ($results as $i => $page)
         {
-          print(($i+1).". ".$this->Link($page["tag"])."<br />\n");
+          $comment_on = "";
+          if (strlen($page["comment_on"])>0) {
+            $comment_on = ' - '.$this->Link($page["comment_on"]);
+          }
+          print(($i+1).". ".$this->Link($page["tag"]).$comment_on."<br />\n");
         }
       }
     else
